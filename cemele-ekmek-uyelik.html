@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#713d22">
+  <title>Cemele Ekmek | Üyelik</title>
+  <style>
+    :root {
+      --brown: #713d22;
+      --brown-dark: #4e2b1b;
+      --caramel: #a45b2a;
+      --cream: #f6ebdd;
+      --paper: #fffaf2;
+      --muted: #8b735f;
+      --line: #e8d8c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px 16px;
+      display: grid; place-items: center;
+      background: var(--cream); color: var(--brown-dark);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .shell { width: 100%; max-width: 430px; }
+    .brand { text-align: center; margin-bottom: 18px; }
+    .logo {
+      width: 66px; height: 66px; margin: 0 auto 10px;
+      display: grid; place-items: center; border-radius: 22px;
+      background: #ead5ba; color: var(--brown); font-size: 32px;
+      border: 1px solid #dfc4a4;
+    }
+    h1 { margin: 0; font-family: Georgia, serif; font-size: 30px; color: var(--brown); }
+    .tagline { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 22px; padding: 25px;
+      box-shadow: 0 14px 40px rgba(91, 55, 29, .08);
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      padding: 5px; border-radius: 13px; background: #f1e5d6; margin-bottom: 23px;
+    }
+    .tab {
+      border: 0; border-radius: 10px; padding: 12px 8px;
+      background: transparent; color: var(--muted); font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--brown); color: white; }
+    h2 { font-family: Georgia, serif; font-size: 24px; margin: 0 0 7px; color: var(--brown); }
+    .sub { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 21px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 7px; }
+    input {
+      width: 100%; border: 1px solid var(--line); border-radius: 11px;
+      padding: 14px 13px; background: #fffdf9; color: var(--brown-dark);
+      font: inherit; outline: none;
+    }
+    input:focus { border-color: var(--caramel); box-shadow: 0 0 0 3px rgba(164,91,42,.1); }
+    .primary {
+      width: 100%; margin-top: 21px; padding: 14px;
+      border: 0; border-radius: 11px; background: var(--brown);
+      color: white; font-weight: 750; font-size: 15px; cursor: pointer;
+    }
+    .primary:disabled { opacity: .45; cursor: not-allowed; }
+    .secondary {
+      border: 0; background: transparent; color: var(--caramel);
+      font-weight: 700; cursor: pointer; padding: 10px;
+    }
+    .center { text-align: center; }
+    .hidden { display: none; }
+    .message { min-height: 20px; margin: 13px 0 0; font-size: 13px; text-align: center; color: var(--brown); }
+    .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 18px 0 0; }
+    .code { letter-spacing: 7px; text-align: center; font-size: 22px; }
+    @media (max-width: 380px) { .card { padding: 20px; } h1 { font-size: 27px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="logo" aria-hidden="true">🌾</div>
+      <h1>Cemele Ekmek</h1>
+      <p class="tagline">Tazeliğin ve emeğin adresi</p>
+    </header>
+
+    <section class="card">
+      <div class="tabs" id="tabs">
+        <button class="tab active" id="loginTab" type="button">Giriş Yap</button>
+        <button class="tab" id="registerTab" type="button">Kayıt Ol</button>
+      </div>
+
+      <form id="loginForm">
+        <h2>Tekrar hoş geldiniz</h2>
+        <p class="sub">Hesabınıza telefon numaranızla devam edin.</p>
+        <label for="loginPhone">Telefon numarası</label>
+        <input id="loginPhone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="05XX XXX XX XX" maxlength="11" required>
+        <button class="primary" type="submit">Giriş Yap</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <h2>Aramıza katılın</h2>
+        <p class="sub">Üyelik oluşturmak için bilgilerinizi girin.</p>
+        <label for="firstName">Ad</label>
+        <input id="firstName" type="text" autocomplete="given-name" placeholder="Adınız" required>
+        <label for="lastName">Soyad</label>
+        <input id="lastName" type="text" autocomplete="family-name" placeholder="Soyadınız" required>
+        <label for="registerPhone">Telefon numarası</label>
+        <input id="registerPhone" type="tel" inputmode="tel" autocomplete="tel"
+               placeholder="05XX XXX XX XX" maxlength="11" required>
+        <button class="primary" type="submit">Hesap Oluştur</button>
+      </form>
+
+      <form id="verifyForm" class="hidden">
+        <h2>Telefonunu doğrula</h2>
+        <p class="sub">Telefonuna gönderilen 6 haneli doğrulama kodunu gir.</p>
+        <label for="smsCode">Doğrulama kodu</label>
+        <input id="smsCode" class="code" type="text" inputmode="numeric"
+               autocomplete="one-time-code" maxlength="6" placeholder="••••••" required>
+        <button class="primary" type="submit">Kodu Doğrula</button>
+        <p class="center"><button class="secondary" id="backButton" type="button">Geri dön</button></p>
+      </form>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+    <p class="foot">© 2026 Cemele Ekmek · Kırşehir / Özbağ</p>
+  </main>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const verifyForm = document.getElementById('verifyForm');
+    const message = document.getElementById('message');
+    let previousForm = 'register';
+
+    function showForm(which) {
+      loginForm.classList.toggle('hidden', which !== 'login');
+      registerForm.classList.toggle('hidden', which !== 'register');
+      verifyForm.classList.toggle('hidden', which !== 'verify');
+      loginTab.classList.toggle('active', which === 'login');
+      registerTab.classList.toggle('active', which === 'register');
+      document.getElementById('tabs').classList.toggle('hidden', which === 'verify');
+      message.textContent = '';
+    }
+    loginTab.addEventListener('click', () => showForm('login'));
+    registerTab.addEventListener('click', () => showForm('register'));
+
+    function validPhone(value) {
+      return /^05\d{9}$/.test(value.replace(/\s/g, ''));
+    }
+
+    loginForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const phone = document.getElementById('loginPhone').value.trim();
+      message.textContent = validPhone(phone)
+        ? 'Giriş için Firebase telefon doğrulaması henüz bağlanmadı.'
+        : 'Lütfen 05 ile başlayan 11 haneli telefon numarası girin.';
+    });
+
+    registerForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const phone = document.getElementById('registerPhone').value.trim();
+      if (!first || !last || !validPhone(phone)) {
+        message.textContent = 'Ad, soyad ve geçerli telefon numaranızı kontrol edin.';
+        return;
+      }
+      previousForm = 'register';
+      showForm('verify');
+      message.textContent = 'Ekran hazır. Gerçek SMS gönderimi için Firebase bağlantısı gerekiyor.';
+    });
+
+    document.getElementById('smsCode').addEventListener('input', event => {
+      event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6);
+    });
+    verifyForm.addEventListener('submit', event => {
+      event.preventDefault();
+      message.textContent = 'Kod kontrolü henüz etkin değil. Firebase bağlandığında SMS kodu doğrulanacak.';
+    });
+    document.getElementById('backButton').addEventListener('click', () => showForm(previousForm));
+  </script>
+</body>
+</html>
